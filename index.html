@@ -10,6 +10,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Half-Body">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0D0F12; --surface:#16181D; --surface2:#1E2127; --raise:#22252C;
@@ -59,12 +62,43 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
+:root{ --disp:"Barlow Condensed","Arial Narrow",system-ui,sans-serif; }
 body{
   background:var(--bg); color:var(--ink);
   font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;
   font-size:15px; line-height:1.45;
   padding-bottom:calc(92px + env(safe-area-inset-bottom));
 }
+
+/* hero séance */
+.hero{
+  position:relative;overflow:hidden;
+  background:var(--surface);border:1px solid var(--line);border-radius:20px;
+  padding:18px 18px 14px;margin-bottom:14px;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(115deg,var(--accent-soft) 0%,transparent 55%);
+  pointer-events:none;
+}
+.hero .ghost{
+  position:absolute;right:-6px;top:-34px;
+  font-family:var(--disp);font-weight:700;font-size:150px;line-height:1;
+  color:var(--ink);opacity:.05;pointer-events:none;user-select:none;letter-spacing:-4px;
+}
+.hero .ht{
+  font-family:var(--disp);font-weight:700;font-size:44px;line-height:.95;
+  text-transform:uppercase;letter-spacing:.5px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  width:fit-content;
+}
+.hero .hs{font-size:12.5px;color:var(--ink2);font-weight:600;margin-top:4px}
+.herostats{display:flex;gap:0;margin-top:14px;border-top:1px solid var(--line);padding-top:12px;position:relative}
+.herostats .hst{flex:1;min-width:0}
+.herostats .hst + .hst{border-left:1px solid var(--line);padding-left:14px}
+.herostats .hv{font-family:var(--disp);font-weight:700;font-size:24px;letter-spacing:.3px;line-height:1.05}
+.herostats .hv small{font-size:13px;font-weight:600;color:var(--ink2)}
+.herostats .hl{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--ink3);margin-top:2px}
 .wrap{max-width:560px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 16px 20px}
 header.app{display:flex;align-items:center;justify-content:space-between;margin:6px 2px 16px}
 header.app .brand{display:flex;align-items:center;gap:10px}
@@ -73,7 +107,7 @@ header.app .logo{
   display:flex;align-items:center;justify-content:center;font-size:18px;
   box-shadow:0 4px 12px rgba(255,90,31,.35);
 }
-header.app h1{font-size:18px;font-weight:800;letter-spacing:-.4px;margin:0}
+header.app h1{font-family:var(--disp);font-size:22px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;margin:0}
 header.app .date{font-size:12px;color:var(--ink2);font-weight:600;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
 h2{font-size:16px;font-weight:800;letter-spacing:-.2px;margin:24px 2px 12px}
 .label{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--ink3)}
@@ -108,7 +142,8 @@ nav.tabs button.on{color:var(--accent);background:var(--accent-soft)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
 .chip{
   border:1px solid var(--line);background:var(--surface);color:var(--ink2);
-  border-radius:999px;padding:8px 14px;font:inherit;font-size:12.5px;font-weight:800;letter-spacing:.02em;cursor:pointer;
+  border-radius:999px;padding:8px 15px;cursor:pointer;
+  font-family:var(--disp);font-size:15px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;
 }
 .chip.on{background:var(--grad);border-color:transparent;color:var(--accent-ink);box-shadow:0 4px 12px rgba(255,90,31,.3)}
 
@@ -148,8 +183,9 @@ nav.tabs button.on{color:var(--accent);background:var(--accent-soft)}
 }
 .rpe-row .rb.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .savebtn{
-  margin-top:14px;width:100%;border:none;border-radius:13px;padding:13px;
-  background:var(--grad);color:var(--accent-ink);font:inherit;font-size:14.5px;font-weight:800;cursor:pointer;
+  margin-top:14px;width:100%;border:none;border-radius:13px;padding:12px;
+  background:var(--grad);color:var(--accent-ink);cursor:pointer;
+  font-family:var(--disp);font-size:17px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;
   box-shadow:0 4px 14px rgba(255,90,31,.28);
 }
 .savebtn:active{transform:translateY(1px)}
@@ -195,7 +231,7 @@ select.exsel{
 .badge.acc{background:var(--accent-soft);color:var(--accent)}
 .statgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-bottom:14px}
 .stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 13px}
-.stat .v{font-size:21px;font-weight:800;letter-spacing:-.4px;margin-top:3px}
+.stat .v{font-family:var(--disp);font-size:25px;font-weight:700;letter-spacing:.3px;margin-top:3px}
 .stat .u{font-size:10.5px;color:var(--ink3);font-weight:600}
 
 /* plan */
@@ -234,6 +270,16 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 
   <!-- ================= SEANCE ================= -->
   <section class="screen on" id="scr-seance">
+    <div class="hero">
+      <div class="ghost" id="heroGhost">A</div>
+      <div class="ht" id="heroTitle">UPPER A</div>
+      <div class="hs" id="heroSub"></div>
+      <div class="herostats">
+        <div class="hst"><div class="hv num" id="hsTon">—</div><div class="hl">tonnes soulevées</div></div>
+        <div class="hst"><div class="hv num" id="hsSess">—</div><div class="hl">séances</div></div>
+        <div class="hst"><div class="hv num" id="hsBw">—</div><div class="hl">kg · poids actuel</div></div>
+      </div>
+    </div>
     <div class="chips" id="sessionChips"></div>
     <div class="datefield">
       <span class="label">Date</span>
@@ -543,8 +589,21 @@ function suggestion(exCfg, last){
   return {cls:"keep", txt:"Garde "+last.e.w+" kg — vise "+top+" réps sur toutes les séries"};
 }
 
+function renderHero(sess){
+  $("#heroTitle").textContent = sess.name;
+  $("#heroGhost").textContent = sess.id==="vacances" ? "V" : sess.name.split(" ").pop();
+  $("#heroSub").textContent = sess.sub;
+  let ton=0; const uniq=new Set();
+  S.entries.forEach(e=>{ if(e.u!=="s"){ ton+=tonnage(e); } uniq.add(e.date+"|"+e.sess); });
+  $("#hsTon").innerHTML = (ton/1000).toFixed(1);
+  $("#hsSess").textContent = uniq.size;
+  const ws=S.weights.slice().sort((a,b)=>a.date<b.date?-1:1);
+  $("#hsBw").textContent = ws.length? ws[ws.length-1].kg.toFixed(1) : "—";
+}
+
 function renderSession(){
   const sess = SESSIONS.find(s=>s.id===curSession);
+  renderHero(sess);
   const date = $("#sessionDate").value;
   $("#weekLabel").textContent = weekOf(date);
   const cards=$("#cards"); cards.innerHTML="";
