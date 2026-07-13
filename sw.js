@@ -1,4 +1,4 @@
-const CACHE = "halfbody-v2";
+const CACHE = "halfbody-v3";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-180.png"];
 
 self.addEventListener("install", e => {
@@ -12,7 +12,6 @@ self.addEventListener("activate", e => {
   );
 });
 
-// Network-first for the app shell (so updates arrive), cache fallback for offline use at the gym.
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
   e.respondWith(
